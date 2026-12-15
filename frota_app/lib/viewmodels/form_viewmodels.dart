@@ -95,11 +95,59 @@ class VeiculoFormViewModel extends FormViewModel {
 }
 
 class MotoristaFormViewModel extends FormViewModel {
-  MotoristaFormViewModel(this._repo);
+  MotoristaFormViewModel(this._repo, this._documentos);
   final MotoristaRepository _repo;
+  final DocumentoRepository _documentos;
 
-  Future<bool> salvar(int? id, MotoristaRequest req) =>
-      enviar(() => id == null ? _repo.criar(req) : _repo.atualizar(id, req));
+  /// CNH mais recente cadastrada em Documentos (na edição).
+  Documento? cnhAtual;
+  bool carregandoCnh = false;
+
+  /// Guarda o motorista já criado: se a CNH falhar, tentar de novo não cria o motorista duas vezes.
+  int? _criadoId;
+
+  Future<void> carregarCnh(int motoristaId) async {
+    carregandoCnh = true;
+    avisar();
+    try {
+      final docs = await _documentos.listar(motoristaId: motoristaId, tipo: TipoDocumento.CNH, tamanho: 100);
+      final ordenados = [...docs.itens]..sort((a, b) => a.dataVencimento.compareTo(b.dataVencimento));
+      cnhAtual = ordenados.isEmpty ? null : ordenados.last;
+    } on ApiException {
+      cnhAtual = null;
+    } finally {
+      carregandoCnh = false;
+      avisar();
+    }
+  }
+
+  /// Salva o motorista e, se [validadeCnh] foi informada, cadastra também o
+  /// documento CNH (POST /documentos) com o mesmo número. Assim a API já
+  /// aceita esse motorista em abastecimentos e viagens.
+  Future<bool> salvar(int? id, MotoristaRequest req, {DateTime? emissaoCnh, DateTime? validadeCnh}) {
+    return enviar(() async {
+      final idExistente = id ?? _criadoId;
+      final motorista = idExistente == null ? await _repo.criar(req) : await _repo.atualizar(idExistente, req);
+      if (id == null) _criadoId = motorista.id;
+      if (emissaoCnh == null || validadeCnh == null) return;
+      try {
+        await _documentos.criar(DocumentoRequest(
+          tipo: TipoDocumento.CNH,
+          numero: req.cnhNumero,
+          dataEmissao: emissaoCnh,
+          dataVencimento: validadeCnh,
+          motoristaId: motorista.id,
+        ));
+      } on ApiException catch (e) {
+        throw ApiException(
+          status: e.status,
+          titulo: e.titulo,
+          mensagem: 'O motorista foi salvo, mas a CNH não foi cadastrada: ${e.mensagem}',
+          campos: e.campos,
+        );
+      }
+    });
+  }
 }
 
 class AbastecimentoFormViewModel extends FormViewModel with OpcoesMixin {

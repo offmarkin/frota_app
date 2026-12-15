@@ -232,4 +232,16 @@ void main() {
     expect(find.textContaining('Maria Souza'), findsOneWidget);
     expect(find.textContaining('Em uso ·'), findsWidgets);
   });
+
+  testWidgets('Novo motorista pede emissão e validade da CNH', (tester) async {
+    await abrirApp(tester, const Size(1280, 900));
+    await tester.tap(find.text('Motoristas').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Novo motorista'));
+    await tester.pumpAndSettle();
+    expect(find.text('Validade da CNH'), findsWidgets);
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Informe a data'), findsNWidgets(2));
+  });
 }

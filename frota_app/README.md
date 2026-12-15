@@ -10,7 +10,7 @@ formulários com validação e persistência local com `shared_preferences`.
 |---|---|
 | **Painel** (abas Resumo / Custos) | `GET /dashboard/resumo`, `GET /manutencoes/alertas`, `GET /documentos/vencimentos`, `GET /dashboard/custos?inicio=&fim=` (mês, ano, 12 meses ou período escolhido) |
 | **Veículos** | lista paginada com filtro de status, cadastro/edição, mudar status (`PATCH /{id}/status`), inativar. Ao tocar abre o **detalhe** com abas de Viagens, Abastecimentos, Manutenções e Documentos daquele veículo |
-| **Motoristas** | lista com filtro ativo/inativo, cadastro/edição (valida CPF e CNH), inativar, atalho para cadastrar a CNH |
+| **Motoristas** | lista com filtro ativo/inativo, cadastro/edição (valida CPF e CNH), inativar. No cadastro já pede emissão e validade da CNH e cria o documento CNH junto (`POST /documentos`); na edição mostra a CNH atual e permite renovar |
 | **Viagens** | `GET /viagens` com filtro Em andamento / Finalizadas / Todas (tabela no Windows, cards no celular), retirada (`POST /viagens`, data/hora e km opcionais), devolução (`PATCH /{id}/devolucao`) com km final, cancelar retirada aberta (`DELETE /{id}`). Também aparece como aba no detalhe do veículo e como card "Em uso agora" no painel |
 | **Abastecimentos** | lista com consumo (km/l) e preço por litro, registrar (mostra o km atual do veículo), excluir o último |
 | **Manutenções** (abas Histórico / Alertas) | registrar/editar com intervalo em km e/ou meses, excluir, alertas com antecedência configurável |
@@ -55,7 +55,9 @@ Para o celular de verdade: descubra o IP do PC com `ipconfig` e permita a porta 
 O Android já está configurado para aceitar HTTP sem TLS (`usesCleartextTraffic`) e com a permissão de Internet;
 o iOS tem `NSAllowsArbitraryLoads` no `Info.plist` (só para desenvolvimento).
 
-> Não precisa mexer no CORS da API: CORS só vale para navegador. Apps de Windows e celular não são afetados.
+> CORS só vale para navegador: apps de Windows e celular não são afetados. Para rodar no Chrome
+> (`flutter run -d chrome`), a API precisa liberar `http://localhost:*` no `WebConfig.java` (a versão
+> corrigida está na pasta `frota-api-cors` do projeto).
 
 ### Se der erro nas pastas android/ ou windows/
 

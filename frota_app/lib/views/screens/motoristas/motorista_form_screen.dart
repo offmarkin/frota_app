@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/formatters.dart';
 import '../../../core/validators.dart';
+import '../../../data/repositories/documento_repository.dart';
 import '../../../data/repositories/motorista_repository.dart';
 import '../../../models/enums.dart';
 import '../../../models/motorista.dart';
 import '../../../viewmodels/form_viewmodels.dart';
 import '../../widgets/campos.dart';
+import '../../widgets/chips.dart';
 import '../../widgets/dialogs.dart';
 
 class MotoristaFormScreen extends StatelessWidget {
@@ -16,7 +19,11 @@ class MotoristaFormScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => MotoristaFormViewModel(context.read<MotoristaRepository>()),
+      create: (context) {
+        final vm = MotoristaFormViewModel(context.read<MotoristaRepository>(), context.read<DocumentoRepository>());
+        if (motorista != null) vm.carregarCnh(motorista!.id);
+        return vm;
+      },
       child: _MotoristaForm(motorista: motorista),
     );
   }
@@ -38,6 +45,9 @@ class _MotoristaFormState extends State<_MotoristaForm> {
   late final _telefone = TextEditingController(text: widget.motorista?.telefone);
   late final _email = TextEditingController(text: widget.motorista?.email);
   late CategoriaCnh? _categoria = widget.motorista?.cnhCategoria;
+  DateTime? _emissaoCnh;
+  DateTime? _validadeCnh;
+  bool get _novo => widget.motorista == null;
 
   @override
   void dispose() {
@@ -57,9 +67,12 @@ class _MotoristaFormState extends State<_MotoristaForm> {
       telefone: _telefone.text.trim(),
       email: _email.text.trim(),
     );
-    final ok = await context.read<MotoristaFormViewModel>().salvar(widget.motorista?.id, req);
+    final ok = await context
+        .read<MotoristaFormViewModel>()
+        .salvar(widget.motorista?.id, req, emissaoCnh: _emissaoCnh, validadeCnh: _validadeCnh);
     if (ok && mounted) {
-      mostrarMensagem(context, widget.motorista == null ? 'Motorista cadastrado' : 'Motorista atualizado');
+      final comCnh = _validadeCnh != null ? ' com a CNH' : '';
+      mostrarMensagem(context, _novo ? 'Motorista cadastrado$comCnh' : 'Motorista atualizado$comCnh');
       Navigator.pop(context, true);
     }
   }
@@ -119,10 +132,53 @@ class _MotoristaFormState extends State<_MotoristaForm> {
             validator: Validadores.email,
           ),
         ]),
-        if (widget.motorista == null)
-          const Text('Depois de cadastrar, registre a CNH em Documentos (tipo CNH): sem CNH válida a API '
-              'bloqueia abastecimentos com esse motorista.'),
+        const Divider(),
+        Text(_novo ? 'Validade da CNH' : 'CNH em Documentos', style: Theme.of(context).textTheme.titleSmall),
+        if (!_novo) _CnhAtual(vm: vm),
+        Text(_novo
+            ? 'A CNH é cadastrada em Documentos junto com o motorista. Sem ela válida, a API bloqueia '
+                'abastecimentos e retiradas com esse motorista.'
+            : 'Para renovar, informe as datas da nova CNH (opcional). O documento antigo fica no histórico.'),
+        LinhaResponsiva(children: [
+          CampoData(
+            rotulo: _novo ? 'Emissão da CNH' : 'Emissão da nova CNH (opcional)',
+            valor: _emissaoCnh,
+            obrigatorio: _novo,
+            ultimaData: hoje(),
+            onChanged: (d) => setState(() => _emissaoCnh = d),
+            validator: (d) => (!_novo && d == null && _validadeCnh != null) ? 'Informe a emissão' : null,
+          ),
+          CampoData(
+            rotulo: _novo ? 'Validade da CNH' : 'Validade da nova CNH (opcional)',
+            valor: _validadeCnh,
+            obrigatorio: _novo,
+            onChanged: (d) => setState(() => _validadeCnh = d),
+            validator: (d) {
+              if (!_novo && d == null && _emissaoCnh != null) return 'Informe a validade';
+              if (d != null && _emissaoCnh != null && !d.isAfter(_emissaoCnh!)) return 'Deve ser depois da emissão';
+              return null;
+            },
+          ),
+        ]),
       ],
     );
+  }
+}
+
+class _CnhAtual extends StatelessWidget {
+  const _CnhAtual({required this.vm});
+  final MotoristaFormViewModel vm;
+
+  @override
+  Widget build(BuildContext context) {
+    if (vm.carregandoCnh) return const LinearProgressIndicator();
+    final cnh = vm.cnhAtual;
+    if (cnh == null) {
+      return Etiqueta('Nenhuma CNH cadastrada em Documentos', cor: Colors.red.shade700, icone: Icons.error_outline);
+    }
+    return Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      SituacaoChip(cnh.situacao),
+      Text('Vence em ${formatarData(cnh.dataVencimento)}'),
+    ]);
   }
 }
