@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+  errors:
+    # Nas versões mais novas do Flutter, "package:flutter/material.dart" foi marcado como
+    # deprecated em favor de "package:material_ui". Mantemos o import das aulas para o
+    # projeto rodar tanto em Flutter antigo quanto novo.
+    deprecated_member_use: ignore
