@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'visual.dart';
+
 class Carregando extends StatelessWidget {
   const Carregando({super.key});
 
   @override
-  Widget build(BuildContext context) => const Center(child: CircularProgressIndicator());
+  Widget build(BuildContext context) =>
+      const Center(child: CircularProgressIndicator(strokeWidth: 3, strokeCap: StrokeCap.round));
 }
 
 /// Mostra um erro da API com botão de tentar de novo.
@@ -24,10 +27,12 @@ class ErroView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.cloud_off, size: 56, color: cores.error),
-              const SizedBox(height: 12),
-              Text(mensagem, textAlign: TextAlign.center),
+              IconeSuave(Icons.cloud_off_rounded, cor: cores.error, tamanho: 72),
               const SizedBox(height: 16),
+              Text('Não foi possível carregar', style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 6),
+              Text(mensagem, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height: 20),
               Wrap(
                 spacing: 8,
                 alignment: WrapAlignment.center,
@@ -66,9 +71,13 @@ class VazioView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icone, size: 56, color: Theme.of(context).colorScheme.outline),
-            const SizedBox(height: 12),
-            Text(texto, textAlign: TextAlign.center),
+            IconeSuave(icone, cor: Theme.of(context).colorScheme.outline, tamanho: 72),
+            const SizedBox(height: 16),
+            Text(texto,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    )),
           ],
         ),
       ),

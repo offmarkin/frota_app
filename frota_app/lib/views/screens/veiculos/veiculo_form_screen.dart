@@ -80,14 +80,13 @@ class _VeiculoFormState extends State<_VeiculoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _placa,
-            decoration: const InputDecoration(
-                labelText: 'Placa', hintText: 'ABC1D23 ou ABC-1234', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Placa', hintText: 'ABC1D23 ou ABC-1234'),
             textCapitalization: TextCapitalization.characters,
             validator: Validadores.placa,
           ),
           DropdownButtonFormField<TipoCombustivel>(
             value: _combustivel,
-            decoration: const InputDecoration(labelText: 'Combustível', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Combustível'),
             items: [for (final t in TipoCombustivel.values) DropdownMenuItem(value: t, child: Text(t.rotulo))],
             onChanged: (v) => setState(() => _combustivel = v),
             validator: (v) => v == null ? 'Escolha o combustível' : null,
@@ -96,25 +95,25 @@ class _VeiculoFormState extends State<_VeiculoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _marca,
-            decoration: const InputDecoration(labelText: 'Marca', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Marca'),
             validator: Validadores.tamanhoMaximo(60, obrigatorio: true),
           ),
           TextFormField(
             controller: _modelo,
-            decoration: const InputDecoration(labelText: 'Modelo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Modelo'),
             validator: Validadores.tamanhoMaximo(60, obrigatorio: true),
           ),
         ]),
         LinhaResponsiva(children: [
           TextFormField(
             controller: _ano,
-            decoration: const InputDecoration(labelText: 'Ano', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Ano'),
             keyboardType: TextInputType.number,
             validator: Validadores.inteiro(min: 1950, max: 2100, mensagemFaixa: 'Ano inválido'),
           ),
           TextFormField(
             controller: _km,
-            decoration: const InputDecoration(labelText: 'Km atual', border: OutlineInputBorder(), suffixText: 'km'),
+            decoration: const InputDecoration(labelText: 'Km atual', suffixText: 'km'),
             keyboardType: TextInputType.number,
             validator: Validadores.inteiro(),
           ),

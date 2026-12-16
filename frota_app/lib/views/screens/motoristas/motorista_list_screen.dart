@@ -9,6 +9,7 @@ import '../../widgets/chips.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 import '../documentos/documento_form_screen.dart';
 
 class MotoristaListScreen extends StatelessWidget {
@@ -71,7 +72,8 @@ class _MotoristaTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading: CircleAvatar(child: Text(m.nome.isEmpty ? '?' : m.nome[0].toUpperCase())),
+        leading: IconeSuave.letra(m.nome.isEmpty ? '?' : m.nome[0].toUpperCase(),
+            cor: m.ativo ? null : Theme.of(context).colorScheme.outline),
         title: Text(m.nome),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4),

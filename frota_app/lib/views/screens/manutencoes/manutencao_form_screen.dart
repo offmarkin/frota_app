@@ -114,14 +114,14 @@ class _ManutencaoFormState extends State<_ManutencaoForm> {
           DropdownButtonFormField<int>(
             value: vm.veiculos.any((v) => v.id == _veiculoId) ? _veiculoId : null,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Veículo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Veículo'),
             items: [for (final v in vm.veiculos) DropdownMenuItem(value: v.id, child: Text(v.rotulo))],
             onChanged: (v) => setState(() => _veiculoId = v),
             validator: (v) => v == null ? 'Escolha o veículo' : null,
           ),
           DropdownButtonFormField<TipoManutencao>(
             value: _tipo,
-            decoration: const InputDecoration(labelText: 'Tipo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Tipo'),
             items: [for (final t in TipoManutencao.values) DropdownMenuItem(value: t, child: Text(t.rotulo))],
             onChanged: (v) => setState(() => _tipo = v),
             validator: (v) => v == null ? 'Escolha o tipo' : null,
@@ -129,13 +129,12 @@ class _ManutencaoFormState extends State<_ManutencaoForm> {
         ]),
         TextFormField(
           controller: _servico,
-          decoration:
-              const InputDecoration(labelText: 'Serviço', hintText: 'Ex.: Troca de óleo', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Serviço', hintText: 'Ex.: Troca de óleo'),
           validator: Validadores.tamanhoMaximo(80, obrigatorio: true),
         ),
         TextFormField(
           controller: _descricao,
-          decoration: const InputDecoration(labelText: 'Descrição (opcional)', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Descrição (opcional)'),
           maxLines: 2,
           validator: Validadores.tamanhoMaximo(500),
         ),
@@ -143,7 +142,7 @@ class _ManutencaoFormState extends State<_ManutencaoForm> {
           CampoData(rotulo: 'Data', valor: _data, ultimaData: hoje(), onChanged: (d) => setState(() => _data = d)),
           TextFormField(
             controller: _km,
-            decoration: const InputDecoration(labelText: 'Km', border: OutlineInputBorder(), suffixText: 'km'),
+            decoration: const InputDecoration(labelText: 'Km', suffixText: 'km'),
             keyboardType: TextInputType.number,
             validator: Validadores.inteiro(),
           ),
@@ -151,13 +150,13 @@ class _ManutencaoFormState extends State<_ManutencaoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _custo,
-            decoration: const InputDecoration(labelText: 'Custo', border: OutlineInputBorder(), prefixText: 'R\$ '),
+            decoration: const InputDecoration(labelText: 'Custo', prefixText: 'R\$ '),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             validator: Validadores.decimal(),
           ),
           TextFormField(
             controller: _oficina,
-            decoration: const InputDecoration(labelText: 'Oficina (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Oficina (opcional)'),
             validator: Validadores.tamanhoMaximo(120),
           ),
         ]),
@@ -165,15 +164,13 @@ class _ManutencaoFormState extends State<_ManutencaoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _intervaloKm,
-            decoration: const InputDecoration(
-                labelText: 'Daqui a quantos km? (opcional)', border: OutlineInputBorder(), suffixText: 'km'),
+            decoration: const InputDecoration(labelText: 'Daqui a quantos km? (opcional)', suffixText: 'km'),
             keyboardType: TextInputType.number,
             validator: Validadores.inteiro(obrigatorio: false, positivo: true),
           ),
           TextFormField(
             controller: _intervaloMeses,
-            decoration: const InputDecoration(
-                labelText: 'Daqui a quantos meses? (opcional)', border: OutlineInputBorder(), suffixText: 'meses'),
+            decoration: const InputDecoration(labelText: 'Daqui a quantos meses? (opcional)', suffixText: 'meses'),
             keyboardType: TextInputType.number,
             validator:
                 Validadores.inteiro(obrigatorio: false, positivo: true, max: 120, mensagemFaixa: 'Máximo 120 meses'),

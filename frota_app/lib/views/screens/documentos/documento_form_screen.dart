@@ -105,7 +105,7 @@ class _DocumentoFormState extends State<_DocumentoForm> {
         LinhaResponsiva(children: [
           DropdownButtonFormField<TipoDocumento>(
             value: _tipo,
-            decoration: const InputDecoration(labelText: 'Tipo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Tipo'),
             items: [for (final t in TipoDocumento.values) DropdownMenuItem(value: t, child: Text(t.rotulo))],
             onChanged: (v) => setState(() => _tipo = v),
             validator: (v) => v == null ? 'Escolha o tipo' : null,
@@ -115,7 +115,7 @@ class _DocumentoFormState extends State<_DocumentoForm> {
               key: const ValueKey('motorista'),
               value: vm.motoristas.any((m) => m.id == _motoristaId) ? _motoristaId : null,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Motorista', border: OutlineInputBorder()),
+              decoration: const InputDecoration(labelText: 'Motorista'),
               items: [for (final m in vm.motoristas) DropdownMenuItem(value: m.id, child: Text(m.nome))],
               onChanged: (v) => setState(() => _motoristaId = v),
               validator: (v) => v == null ? 'A CNH precisa de um motorista' : null,
@@ -125,7 +125,7 @@ class _DocumentoFormState extends State<_DocumentoForm> {
               key: const ValueKey('veiculo'),
               value: vm.veiculos.any((v) => v.id == _veiculoId) ? _veiculoId : null,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Veículo', border: OutlineInputBorder()),
+              decoration: const InputDecoration(labelText: 'Veículo'),
               items: [for (final v in vm.veiculos) DropdownMenuItem(value: v.id, child: Text(v.rotulo))],
               onChanged: (v) => setState(() => _veiculoId = v),
               validator: (v) => v == null ? 'Escolha o veículo' : null,
@@ -134,13 +134,12 @@ class _DocumentoFormState extends State<_DocumentoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _numero,
-            decoration: const InputDecoration(labelText: 'Número (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Número (opcional)'),
             validator: Validadores.tamanhoMaximo(60),
           ),
           TextFormField(
             controller: _valor,
-            decoration:
-                const InputDecoration(labelText: 'Valor (opcional)', border: OutlineInputBorder(), prefixText: 'R\$ '),
+            decoration: const InputDecoration(labelText: 'Valor (opcional)', prefixText: 'R\$ '),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             validator: Validadores.decimal(obrigatorio: false),
           ),
@@ -157,7 +156,7 @@ class _DocumentoFormState extends State<_DocumentoForm> {
         ]),
         TextFormField(
           controller: _observacao,
-          decoration: const InputDecoration(labelText: 'Observação (opcional)', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Observação (opcional)'),
           maxLines: 2,
           validator: Validadores.tamanhoMaximo(500),
         ),

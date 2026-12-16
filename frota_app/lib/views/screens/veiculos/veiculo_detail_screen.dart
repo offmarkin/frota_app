@@ -15,7 +15,7 @@ import '../../../viewmodels/manutencao_viewmodel.dart';
 import '../../../viewmodels/viagem_viewmodel.dart';
 import '../../app_routes.dart';
 import '../../widgets/chips.dart';
-import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 import '../abastecimentos/abastecimento_list_screen.dart';
 import '../documentos/documento_form_screen.dart';
 import '../documentos/documento_list_screen.dart';
@@ -76,16 +76,15 @@ class _VeiculoDetailScreenState extends State<VeiculoDetailScreen> {
                   },
                 ),
               ],
-              bottom: TabBar(isScrollable: !isDesktop(context), tabs: const [
-                Tab(icon: Icon(Icons.alt_route_outlined), text: 'Viagens'),
-                Tab(icon: Icon(Icons.local_gas_station_outlined), text: 'Abastecimentos'),
-                Tab(icon: Icon(Icons.build_outlined), text: 'Manutenções'),
-                Tab(icon: Icon(Icons.description_outlined), text: 'Documentos'),
+              bottom: const BarraAbas(abas: [
+                AbaCompacta(Icons.alt_route_outlined, 'Viagens'),
+                AbaCompacta(Icons.local_gas_station_outlined, 'Abastecimentos'),
+                AbaCompacta(Icons.build_outlined, 'Manutenções'),
+                AbaCompacta(Icons.description_outlined, 'Documentos'),
               ]),
             ),
             body: Column(children: [
               _Resumo(veiculo: _veiculo),
-              const Divider(height: 1),
               Expanded(
                 child: TabBarView(children: [
                   const ViagemLista(mostrarVeiculo: false),
@@ -109,22 +108,49 @@ class _Resumo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estilo = Theme.of(context).textTheme.bodyMedium;
-    return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.all(12),
-      child: Wrap(
-        spacing: 16,
-        runSpacing: 8,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          StatusVeiculoChip(veiculo.status),
-          Text('Ano ${veiculo.ano}', style: estilo),
-          Text(veiculo.combustivel?.rotulo ?? '-', style: estilo),
-          Text('Hodômetro: ${formatarKm(veiculo.kmAtual)}', style: estilo?.copyWith(fontWeight: FontWeight.bold)),
-        ],
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(children: [
+          const IconeSuave(Icons.directions_car_outlined, tamanho: 48),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Wrap(
+              spacing: 24,
+              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                StatusVeiculoChip(veiculo.status),
+                _Dado('Ano', '${veiculo.ano}'),
+                _Dado('Combustível', veiculo.combustivel?.rotulo ?? '-'),
+                _Dado('Hodômetro', formatarKm(veiculo.kmAtual), destaque: true),
+              ],
+            ),
+          ),
+        ]),
       ),
     );
+  }
+}
+
+class _Dado extends StatelessWidget {
+  const _Dado(this.rotulo, this.valor, {this.destaque = false});
+  final String rotulo;
+  final String valor;
+  final bool destaque;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(rotulo, style: tema.textTheme.labelSmall?.copyWith(color: tema.colorScheme.onSurfaceVariant)),
+      Text(valor,
+          style: tema.textTheme.titleSmall?.copyWith(
+            color: destaque ? tema.colorScheme.primary : null,
+            fontWeight: FontWeight.w700,
+          )),
+    ]);
   }
 }
 

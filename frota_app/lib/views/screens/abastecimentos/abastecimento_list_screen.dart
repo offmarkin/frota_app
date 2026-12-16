@@ -10,6 +10,7 @@ import '../../widgets/chips.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 
 class AbastecimentoListScreen extends StatelessWidget {
   const AbastecimentoListScreen({super.key});
@@ -66,7 +67,7 @@ class _AbastecimentoTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.local_gas_station)),
+        leading: const IconeSuave(Icons.local_gas_station_outlined, cor: Color(0xFF1E88E5)),
         title: Text([
           formatarData(a.data),
           if (mostrarPlaca && a.placa != null) a.placa!,

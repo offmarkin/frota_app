@@ -28,6 +28,7 @@ void mostrarMensagem(BuildContext context, String texto, {bool erro = false}) {
       content: Text(texto),
       backgroundColor: erro ? cores.error : null,
       behavior: SnackBarBehavior.floating,
+      width: MediaQuery.sizeOf(context).width >= 840 ? 420 : null,
     ));
 }
 

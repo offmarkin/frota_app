@@ -12,6 +12,7 @@ import '../../widgets/dialogs.dart';
 import '../../widgets/estados.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 
 /// Manutenções com duas abas: Histórico e Alertas.
 class ManutencaoListScreen extends StatelessWidget {
@@ -39,9 +40,9 @@ class ManutencaoListScreen extends StatelessWidget {
           return SecaoScaffold(
             titulo: 'Manutenções',
             actions: [IconButton(onPressed: recarregar, icon: const Icon(Icons.refresh), tooltip: 'Atualizar')],
-            bottom: const TabBar(tabs: [
-              Tab(icon: Icon(Icons.history), text: 'Histórico'),
-              Tab(icon: Icon(Icons.notifications_active_outlined), text: 'Alertas'),
+            bottom: const BarraAbas(abas: [
+              AbaCompacta(Icons.history, 'Histórico'),
+              AbaCompacta(Icons.notifications_active_outlined, 'Alertas'),
             ]),
             floatingActionButton: FloatingActionButton.extended(
               onPressed: () async {
@@ -94,8 +95,9 @@ class _ManutencaoTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading: CircleAvatar(
-          child: Icon(m.tipo == TipoManutencao.CORRETIVA ? Icons.car_crash_outlined : Icons.build_circle_outlined),
+        leading: IconeSuave(
+          m.tipo == TipoManutencao.CORRETIVA ? Icons.car_crash_outlined : Icons.build_outlined,
+          cor: m.tipo == TipoManutencao.PREVENTIVA ? Colors.blue.shade700 : Colors.deepOrange.shade700,
         ),
         title: Text([
           m.servico,

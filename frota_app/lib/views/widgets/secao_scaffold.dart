@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -45,42 +47,65 @@ class AppDrawer extends StatelessWidget {
     final nav = context.watch<NavigationViewModel>();
     final cores = Theme.of(context).colorScheme;
     return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          DrawerHeader(
-            decoration: BoxDecoration(color: cores.primaryContainer),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Icon(Icons.local_shipping, size: 48, color: cores.onPrimaryContainer),
-                const SizedBox(height: 8),
-                Text('Controle de Frotas',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: cores.onPrimaryContainer)),
-              ],
-            ),
+      // Vidro fosco: desfoca a tela que fica atrás do menu.
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        // Material próprio para o destaque do item não ficar desfocado.
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 28, 12, 20),
+                  child: Row(children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: LinearGradient(
+                          colors: [cores.primary, cores.tertiary],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      child: Icon(Icons.local_shipping_rounded, color: cores.onPrimary),
+                    ),
+                    const SizedBox(width: 14),
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Frota',
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                      Text('Controle de frotas', style: Theme.of(context).textTheme.bodySmall),
+                    ]),
+                  ]),
+                ),
+              ),
+              for (final secao in Secao.values)
+                ListTile(
+                  leading: Icon(nav.atual == secao ? secao.iconeSelecionado : secao.icone),
+                  title: Text(secao.titulo),
+                  selected: nav.atual == secao,
+                  selectedTileColor: cores.primary.withValues(alpha: 0.12),
+                  onTap: () {
+                    Navigator.pop(context); // fecha o drawer
+                    context.read<NavigationViewModel>().irPara(secao);
+                  },
+                ),
+              const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: Divider()),
+              ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: const Text('Configurações'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, '/configuracoes');
+                },
+              ),
+            ],
           ),
-          for (final secao in Secao.values)
-            ListTile(
-              leading: Icon(nav.atual == secao ? secao.iconeSelecionado : secao.icone),
-              title: Text(secao.titulo),
-              selected: nav.atual == secao,
-              onTap: () {
-                Navigator.pop(context); // fecha o drawer
-                context.read<NavigationViewModel>().irPara(secao);
-              },
-            ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.settings_outlined),
-            title: const Text('Configurações'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, '/configuracoes');
-            },
-          ),
-        ],
+        ),
       ),
     );
   }

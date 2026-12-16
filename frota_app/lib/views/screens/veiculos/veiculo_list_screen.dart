@@ -11,6 +11,7 @@ import '../../widgets/chips.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 
 class VeiculoListScreen extends StatelessWidget {
   const VeiculoListScreen({super.key});
@@ -62,19 +63,21 @@ class _FiltroStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<VeiculoListViewModel>();
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: Row(
-        children: [
-          ChoiceChip(label: const Text('Todos'), selected: vm.filtro == null, onSelected: (_) => vm.filtrar(null)),
-          for (final s in StatusVeiculo.values) ...[
-            const SizedBox(width: 8),
-            ChoiceChip(label: Text(s.rotulo), selected: vm.filtro == s, onSelected: (_) => vm.filtrar(s)),
-          ],
-        ],
-      ),
-    );
+    return Align(
+        alignment: Alignment.centerLeft,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Row(
+            children: [
+              ChoiceChip(label: const Text('Todos'), selected: vm.filtro == null, onSelected: (_) => vm.filtrar(null)),
+              for (final s in StatusVeiculo.values) ...[
+                const SizedBox(width: 8),
+                ChoiceChip(label: Text(s.rotulo), selected: vm.filtro == s, onSelected: (_) => vm.filtrar(s)),
+              ],
+            ],
+          ),
+        ));
   }
 }
 
@@ -89,8 +92,8 @@ class VeiculoTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading: CircleAvatar(
-            child: Icon(v.combustivel == TipoCombustivel.ELETRICO ? Icons.ev_station : Icons.directions_car)),
+        leading: IconeSuave(
+            v.combustivel == TipoCombustivel.ELETRICO ? Icons.ev_station_outlined : Icons.directions_car_outlined),
         title: Text('${v.placa}  •  ${v.descricao}'),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4),

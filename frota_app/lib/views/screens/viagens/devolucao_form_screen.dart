@@ -94,7 +94,6 @@ class _DevolucaoFormState extends State<_DevolucaoForm> {
             controller: _km,
             decoration: InputDecoration(
               labelText: 'Km final',
-              border: const OutlineInputBorder(),
               suffixText: 'km',
               helperText: rodados != null && rodados >= 0
                   ? '${formatarKm(rodados)} rodados'
@@ -111,7 +110,7 @@ class _DevolucaoFormState extends State<_DevolucaoForm> {
         ]),
         TextFormField(
           controller: _obs,
-          decoration: const InputDecoration(labelText: 'Observação (opcional)', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Observação (opcional)'),
           maxLines: 2,
           validator: Validadores.tamanhoMaximo(500),
         ),

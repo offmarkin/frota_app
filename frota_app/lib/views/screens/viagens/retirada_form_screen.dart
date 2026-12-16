@@ -98,7 +98,7 @@ class _RetiradaFormState extends State<_RetiradaForm> {
           DropdownButtonFormField<int>(
             value: disponiveis.any((v) => v.id == _veiculoId) ? _veiculoId : null,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Veículo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Veículo'),
             items: [for (final v in disponiveis) DropdownMenuItem(value: v.id, child: Text(v.rotulo))],
             onChanged: (v) => setState(() => _veiculoId = v),
             validator: (v) => v == null ? 'Escolha o veículo' : null,
@@ -106,7 +106,7 @@ class _RetiradaFormState extends State<_RetiradaForm> {
           DropdownButtonFormField<int>(
             value: _motoristaId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Motorista', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Motorista'),
             items: [for (final m in vm.motoristas) DropdownMenuItem(value: m.id, child: Text(m.nome))],
             onChanged: (v) => setState(() => _motoristaId = v),
             validator: (v) => v == null ? 'Escolha o motorista' : null,
@@ -119,7 +119,6 @@ class _RetiradaFormState extends State<_RetiradaForm> {
             controller: _km,
             decoration: InputDecoration(
               labelText: 'Km inicial (opcional)',
-              border: const OutlineInputBorder(),
               suffixText: 'km',
               helperText:
                   veiculo == null ? 'Vazio = km atual do veículo' : 'Vazio = km atual (${formatarKm(veiculo.kmAtual)})',
@@ -139,12 +138,12 @@ class _RetiradaFormState extends State<_RetiradaForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _destino,
-            decoration: const InputDecoration(labelText: 'Destino (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Destino (opcional)'),
             validator: Validadores.tamanhoMaximo(120),
           ),
           TextFormField(
             controller: _finalidade,
-            decoration: const InputDecoration(labelText: 'Finalidade (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Finalidade (opcional)'),
             validator: Validadores.tamanhoMaximo(255),
           ),
         ]),

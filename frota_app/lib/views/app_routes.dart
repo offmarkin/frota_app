@@ -14,6 +14,7 @@ import 'screens/veiculos/veiculo_detail_screen.dart';
 import 'screens/veiculos/veiculo_form_screen.dart';
 import 'screens/viagens/devolucao_form_screen.dart';
 import 'screens/viagens/retirada_form_screen.dart';
+import 'widgets/visual.dart';
 
 /// Rotas nomeadas do app. Os argumentos são passados com
 /// Navigator.pushNamed(context, rota, arguments: ...).
@@ -49,6 +50,7 @@ class AppRoutes {
       devolucaoForm => DevolucaoFormScreen(viagem: args as Viagem),
       _ => const HomePage(),
     };
-    return MaterialPageRoute(builder: (_) => tela, settings: settings);
+    // Cada tela ganha o fundo em degradê (as Scaffolds são transparentes).
+    return MaterialPageRoute(builder: (_) => FundoApp(child: tela), settings: settings);
   }
 }

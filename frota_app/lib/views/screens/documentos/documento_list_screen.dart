@@ -12,6 +12,7 @@ import '../../widgets/dialogs.dart';
 import '../../widgets/estados.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 import 'documento_form_screen.dart';
 
 /// Documentos com duas abas: Todos e Vencimentos.
@@ -40,9 +41,9 @@ class DocumentoListScreen extends StatelessWidget {
           return SecaoScaffold(
             titulo: 'Documentos',
             actions: [IconButton(onPressed: recarregar, icon: const Icon(Icons.refresh), tooltip: 'Atualizar')],
-            bottom: const TabBar(tabs: [
-              Tab(icon: Icon(Icons.folder_outlined), text: 'Todos'),
-              Tab(icon: Icon(Icons.event_busy_outlined), text: 'Vencimentos'),
+            bottom: const BarraAbas(abas: [
+              AbaCompacta(Icons.folder_outlined, 'Todos'),
+              AbaCompacta(Icons.event_busy_outlined, 'Vencimentos'),
             ]),
             floatingActionButton: FloatingActionButton.extended(
               onPressed: () async {
@@ -69,17 +70,19 @@ class _FiltroTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<DocumentoListViewModel>();
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: Row(children: [
-        ChoiceChip(label: const Text('Todos'), selected: vm.tipo == null, onSelected: (_) => vm.filtrar(null)),
-        for (final t in TipoDocumento.values) ...[
-          const SizedBox(width: 8),
-          ChoiceChip(label: Text(t.rotulo), selected: vm.tipo == t, onSelected: (_) => vm.filtrar(t)),
-        ],
-      ]),
-    );
+    return Align(
+        alignment: Alignment.centerLeft,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Row(children: [
+            ChoiceChip(label: const Text('Todos'), selected: vm.tipo == null, onSelected: (_) => vm.filtrar(null)),
+            for (final t in TipoDocumento.values) ...[
+              const SizedBox(width: 8),
+              ChoiceChip(label: Text(t.rotulo), selected: vm.tipo == t, onSelected: (_) => vm.filtrar(t)),
+            ],
+          ]),
+        ));
   }
 }
 
@@ -142,8 +145,8 @@ class DocumentoTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading:
-            CircleAvatar(child: Icon(d.tipo == TipoDocumento.CNH ? Icons.badge_outlined : Icons.description_outlined)),
+        leading: IconeSuave(d.tipo == TipoDocumento.CNH ? Icons.badge_outlined : Icons.description_outlined,
+            cor: corSituacao(d.situacao)),
         title: Text('${d.tipo?.rotulo ?? 'Documento'}  •  ${d.dono}'),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4),

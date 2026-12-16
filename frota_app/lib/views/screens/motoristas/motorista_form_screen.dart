@@ -89,22 +89,20 @@ class _MotoristaFormState extends State<_MotoristaForm> {
       children: [
         TextFormField(
           controller: _nome,
-          decoration: const InputDecoration(labelText: 'Nome', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Nome'),
           textCapitalization: TextCapitalization.words,
           validator: Validadores.tamanhoMaximo(120, obrigatorio: true),
         ),
         LinhaResponsiva(children: [
           TextFormField(
             controller: _cpf,
-            decoration:
-                const InputDecoration(labelText: 'CPF', hintText: '000.000.000-00', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'CPF', hintText: '000.000.000-00'),
             keyboardType: TextInputType.number,
             validator: Validadores.cpf,
           ),
           TextFormField(
             controller: _cnh,
-            decoration:
-                const InputDecoration(labelText: 'Nº da CNH', hintText: '11 dígitos', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Nº da CNH', hintText: '11 dígitos'),
             keyboardType: TextInputType.number,
             maxLength: 11,
             validator: Validadores.cnh,
@@ -112,7 +110,7 @@ class _MotoristaFormState extends State<_MotoristaForm> {
         ]),
         DropdownButtonFormField<CategoriaCnh>(
           value: _categoria,
-          decoration: const InputDecoration(labelText: 'Categoria da CNH', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Categoria da CNH'),
           items: [for (final c in CategoriaCnh.values) DropdownMenuItem(value: c, child: Text(c.rotulo))],
           onChanged: (v) => setState(() => _categoria = v),
           validator: (v) => v == null ? 'Escolha a categoria' : null,
@@ -120,14 +118,13 @@ class _MotoristaFormState extends State<_MotoristaForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _telefone,
-            decoration: const InputDecoration(
-                labelText: 'Telefone (opcional)', hintText: '(64) 99999-0000', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Telefone (opcional)', hintText: '(64) 99999-0000'),
             keyboardType: TextInputType.phone,
             validator: Validadores.tamanhoMaximo(20),
           ),
           TextFormField(
             controller: _email,
-            decoration: const InputDecoration(labelText: 'E-mail (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'E-mail (opcional)'),
             keyboardType: TextInputType.emailAddress,
             validator: Validadores.email,
           ),

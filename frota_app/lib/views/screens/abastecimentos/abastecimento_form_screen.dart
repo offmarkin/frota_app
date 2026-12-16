@@ -115,7 +115,7 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
           DropdownButtonFormField<int>(
             value: vm.veiculos.any((v) => v.id == _veiculoId) ? _veiculoId : null,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Veículo', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Veículo'),
             items: [for (final v in vm.veiculos) DropdownMenuItem(value: v.id, child: Text(v.rotulo))],
             onChanged: (v) => setState(() => _veiculoId = v),
             validator: (v) => v == null ? 'Escolha o veículo' : null,
@@ -125,7 +125,6 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
             isExpanded: true,
             decoration: const InputDecoration(
               labelText: 'Motorista (opcional)',
-              border: OutlineInputBorder(),
               helperText: 'Se informado, a CNH precisa estar válida',
             ),
             items: [
@@ -146,7 +145,6 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
             controller: _km,
             decoration: InputDecoration(
               labelText: 'Km no hodômetro',
-              border: const OutlineInputBorder(),
               suffixText: 'km',
               helperText: veiculo == null ? null : 'Atual: ${formatarKm(veiculo.kmAtual)} (precisa ser maior)',
             ),
@@ -157,7 +155,7 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
         LinhaResponsiva(children: [
           TextFormField(
             controller: _litros,
-            decoration: const InputDecoration(labelText: 'Litros', border: OutlineInputBorder(), suffixText: 'L'),
+            decoration: const InputDecoration(labelText: 'Litros', suffixText: 'L'),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             validator: Validadores.decimal(positivo: true),
           ),
@@ -165,7 +163,6 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
             controller: _valor,
             decoration: InputDecoration(
               labelText: 'Valor total',
-              border: const OutlineInputBorder(),
               prefixText: 'R\$ ',
               helperText: precoLitro == null ? null : 'Preço por litro: ${formatarMoeda(precoLitro)}',
             ),
@@ -176,7 +173,7 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
         LinhaResponsiva(children: [
           DropdownButtonFormField<TipoCombustivel?>(
             value: _combustivel,
-            decoration: const InputDecoration(labelText: 'Combustível', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Combustível'),
             items: [
               DropdownMenuItem<TipoCombustivel?>(
                 value: null,
@@ -189,7 +186,7 @@ class _AbastecimentoFormState extends State<_AbastecimentoForm> {
           ),
           TextFormField(
             controller: _posto,
-            decoration: const InputDecoration(labelText: 'Posto (opcional)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Posto (opcional)'),
             validator: Validadores.tamanhoMaximo(120),
           ),
         ]),

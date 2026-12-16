@@ -11,16 +11,15 @@ class Etiqueta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: cor.withAlpha(38),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: cor.withAlpha(153)),
+        color: cor.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.22 : 0.11),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icone != null) ...[Icon(icone, size: 14, color: cor), const SizedBox(width: 4)],
+          if (icone != null) ...[Icon(icone, size: 14, color: cor), const SizedBox(width: 5)],
           Flexible(
             child: Text(texto,
                 overflow: TextOverflow.ellipsis,

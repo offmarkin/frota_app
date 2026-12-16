@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../viewmodels/paged_list_viewmodel.dart';
 import 'estados.dart';
+import 'visual.dart';
 
 /// ListView dinâmica ligada a um [PagedListViewModel]: puxar para atualizar,
 /// carrega a próxima página ao chegar no fim e mostra carregando/erro/vazio.
@@ -52,11 +53,12 @@ class _PagedListState<T> extends State<PagedList<T>> {
         final vm = widget.viewModel;
         Widget corpo;
         if (vm.carregando && vm.itens.isEmpty) {
-          corpo = const Carregando();
+          corpo = const Carregando(key: ValueKey('carregando'));
         } else if (vm.erro != null && vm.itens.isEmpty) {
-          corpo = ErroView(mensagem: vm.erro!, onTentarNovamente: vm.carregar);
+          corpo = ErroView(key: const ValueKey('erro'), mensagem: vm.erro!, onTentarNovamente: vm.carregar);
         } else if (vm.itens.isEmpty) {
           corpo = LayoutBuilder(
+            key: const ValueKey('vazio'),
             builder: (context, c) => ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
@@ -67,6 +69,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
         } else {
           final extra = vm.temMais ? 1 : 0;
           corpo = ListView.builder(
+            key: const ValueKey('lista'),
             controller: _scroll,
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(bottom: 88),
@@ -90,7 +93,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
           children: [
             if (widget.cabecalho != null) widget.cabecalho!,
             if (vm.carregando && vm.itens.isNotEmpty) const LinearProgressIndicator(),
-            Expanded(child: RefreshIndicator(onRefresh: vm.carregar, child: corpo)),
+            Expanded(child: RefreshIndicator(onRefresh: vm.carregar, child: TransicaoSuave(child: corpo))),
           ],
         );
       },

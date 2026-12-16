@@ -47,7 +47,6 @@ class CampoData extends StatelessWidget {
         child: InputDecorator(
           decoration: InputDecoration(
             labelText: rotulo,
-            border: const OutlineInputBorder(),
             suffixIcon: const Icon(Icons.calendar_today),
             errorText: state.errorText,
           ),
@@ -101,8 +100,12 @@ class ErroFormulario extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: cores.errorContainer, borderRadius: BorderRadius.circular(8)),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: cores.errorContainer.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: cores.error.withValues(alpha: 0.3)),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -145,7 +148,7 @@ class FormularioBase extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 ErroFormulario(erro),
                 for (final c in children) ...[c, const SizedBox(height: 16)],
@@ -154,9 +157,9 @@ class FormularioBase extends StatelessWidget {
                   onPressed: salvando ? null : onSalvar,
                   icon: salvando
                       ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.save),
+                      : const Icon(Icons.check_rounded),
                   label: Text(salvando ? 'Salvando...' : 'Salvar'),
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
                 ),
               ],
             ),
@@ -214,7 +217,6 @@ class CampoDataHora extends StatelessWidget {
         child: InputDecorator(
           decoration: InputDecoration(
             labelText: rotulo,
-            border: const OutlineInputBorder(),
             errorText: state.errorText,
             suffixIcon: valor == null
                 ? const Icon(Icons.schedule)

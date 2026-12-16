@@ -11,6 +11,7 @@ import '../../widgets/dialogs.dart';
 import '../../widgets/estados.dart';
 import '../../widgets/paged_list.dart';
 import '../../widgets/secao_scaffold.dart';
+import '../../widgets/visual.dart';
 
 /// Viagens: quem retirou cada veículo, quando e com quantos km, e quando devolveu.
 class ViagemListScreen extends StatelessWidget {
@@ -125,7 +126,8 @@ class _ViagemTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
-        leading: CircleAvatar(child: Icon(v.emAndamento ? Icons.key : Icons.assignment_turned_in_outlined)),
+        leading: IconeSuave(v.emAndamento ? Icons.key_rounded : Icons.assignment_turned_in_outlined,
+            cor: v.emAndamento ? Colors.orange.shade800 : null),
         title: Text([
           if (mostrarVeiculo) v.placa ?? '-',
           v.motoristaNome ?? '-',
@@ -178,13 +180,15 @@ class _TabelaViagens extends StatelessWidget {
       builder: (context, _) {
         Widget corpo;
         if (vm.carregando && vm.itens.isEmpty) {
-          corpo = const Carregando();
+          corpo = const Carregando(key: ValueKey('carregando'));
         } else if (vm.erro != null && vm.itens.isEmpty) {
-          corpo = ErroView(mensagem: vm.erro!, onTentarNovamente: vm.carregar);
+          corpo = ErroView(key: const ValueKey('erro'), mensagem: vm.erro!, onTentarNovamente: vm.carregar);
         } else if (vm.itens.isEmpty) {
-          corpo = const VazioView(texto: 'Nenhuma viagem encontrada.', icone: Icons.alt_route_outlined);
+          corpo = const VazioView(
+              key: ValueKey('vazio'), texto: 'Nenhuma viagem encontrada.', icone: Icons.alt_route_outlined);
         } else {
           corpo = SingleChildScrollView(
+            key: const ValueKey('lista'),
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 88),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Card(
@@ -250,7 +254,7 @@ class _TabelaViagens extends StatelessWidget {
         return Column(children: [
           if (cabecalho != null) cabecalho!,
           if (vm.carregando && vm.itens.isNotEmpty) const LinearProgressIndicator(),
-          Expanded(child: RefreshIndicator(onRefresh: vm.carregar, child: corpo)),
+          Expanded(child: RefreshIndicator(onRefresh: vm.carregar, child: TransicaoSuave(child: corpo))),
         ]);
       },
     );
