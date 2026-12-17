@@ -17,6 +17,18 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // plugins.
   ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
+  // Coloca o app num "job" do Windows: quando o app fecha (ou trava), o Windows
+  // encerra junto os processos que ele abriu, como a Frota API (frota-api.jar).
+  // Uma API que já estava rodando antes não é filha do app, então não é afetada.
+  if (HANDLE job = ::CreateJobObject(nullptr, nullptr)) {
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION info = {};
+    info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    ::SetInformationJobObject(job, JobObjectExtendedLimitInformation, &info,
+                              sizeof(info));
+    ::AssignProcessToJobObject(job, ::GetCurrentProcess());
+    // O handle fica aberto de propósito: o Windows o fecha quando o app termina.
+  }
+
   flutter::DartProject project(L"data");
 
   std::vector<std::string> command_line_arguments =

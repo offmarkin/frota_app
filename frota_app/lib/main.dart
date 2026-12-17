@@ -11,6 +11,7 @@ import 'data/repositories/settings_repository.dart';
 import 'data/repositories/veiculo_repository.dart';
 import 'data/repositories/viagem_repository.dart';
 import 'data/services/api_client.dart';
+import 'data/services/servidor_local.dart';
 import 'viewmodels/navigation_viewmodel.dart';
 import 'viewmodels/settings_viewmodel.dart';
 
@@ -24,11 +25,15 @@ Future<void> main() async {
   // O ApiClient sempre lê a URL atual das configurações.
   final api = ApiClient(baseUrl: () => settings.baseUrl);
 
+  // Na versão do PC, liga a API ao abrir o app e desliga ao fechar.
+  final servidor = ServidorLocal(baseUrl: () => settings.baseUrl);
+
   runApp(
     MultiProvider(
       providers: [
         // Estado global
         ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: servidor),
         ChangeNotifierProvider(create: (_) => NavigationViewModel()),
         // Camada de dados (Service + Repositories)
         Provider.value(value: api),

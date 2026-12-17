@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/tema.dart';
 import 'viewmodels/settings_viewmodel.dart';
 import 'views/app_routes.dart';
+import 'views/screens/iniciando_servidor_screen.dart';
 
 class FrotaApp extends StatelessWidget {
   const FrotaApp({super.key});
@@ -19,6 +20,8 @@ class FrotaApp extends StatelessWidget {
       themeMode: settings.themeMode,
       initialRoute: AppRoutes.home,
       onGenerateRoute: AppRoutes.onGenerateRoute,
+      // No PC: mostra "Iniciando servidor…" até a API responder.
+      builder: (context, child) => PortaoServidor(child: child!),
     );
   }
 }

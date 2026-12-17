@@ -12,6 +12,7 @@ import 'package:frota_app/data/repositories/settings_repository.dart';
 import 'package:frota_app/data/repositories/veiculo_repository.dart';
 import 'package:frota_app/data/repositories/viagem_repository.dart';
 import 'package:frota_app/data/services/api_client.dart';
+import 'package:frota_app/data/services/servidor_local.dart';
 import 'package:frota_app/viewmodels/navigation_viewmodel.dart';
 import 'package:frota_app/viewmodels/settings_viewmodel.dart';
 import 'package:http/http.dart' as http;
@@ -144,6 +145,7 @@ Future<void> abrirApp(WidgetTester tester, Size tamanho) async {
   await tester.pumpWidget(MultiProvider(
     providers: [
       ChangeNotifierProvider.value(value: settings),
+      ChangeNotifierProvider(create: (_) => ServidorLocal(baseUrl: () => 'http://teste/api/v1')),
       ChangeNotifierProvider(create: (_) => NavigationViewModel()),
       Provider(create: (_) => VeiculoRepository(api)),
       Provider(create: (_) => MotoristaRepository(api)),
